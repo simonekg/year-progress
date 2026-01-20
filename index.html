@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Progresso do Ano</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: #0f1115;
+        color: #eaeaea;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container {
+        width: 320px;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 18px;
+        font-weight: 500;
+        margin-bottom: 12px;
+        opacity: 0.85;
+    }
+
+    .percent {
+        font-size: 42px;
+        font-weight: 700;
+        margin: 8px 0;
+    }
+
+    .bar {
+        width: 100%;
+        height: 6px;
+        background: #2a2d34;
+        border-radius: 4px;
+        overflow: hidden;
+        margin: 16px 0;
+    }
+
+    .bar-fill {
+        height: 100%;
+        width: 0;
+        background: #4f8cff;
+        transition: width 1s ease;
+    }
+
+    .details {
+        font-size: 13px;
+        opacity: 0.7;
+        margin-bottom: 10px;
+    }
+
+    .motivation {
+        font-size: 14px;
+        opacity: 0.9;
+        font-style: italic;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Progresso do Ano</h1>
+    <div class="percent" id="percent"></div>
+
+    <div class="bar">
+        <div class="bar-fill" id="bar"></div>
+    </div>
+
+    <div class="details" id="details"></div>
+    <div class="motivation" id="motivation"></div>
+</div>
+
+<script>
+    const now = new Date();
+    const start = new Date(now.getFullYear(), 0, 0);
+    const diff = now - start;
+    const oneDay = 1000 * 60 * 60 * 24;
+    const dayOfYear = Math.floor(diff / oneDay);
+    const totalDays = 365;
+
+    const percent = ((dayOfYear / totalDays) * 100).toFixed(1);
+
+    document.getElementById("percent").innerText = percent + "%";
+    document.getElementById("bar").style.width = percent + "%";
+    document.getElementById("details").innerText =
+        `Dia ${dayOfYear} de ${totalDays}`;
+
+    const messages = [
+        "Ainda há muito tempo para fazer valer.",
+        "Consistência vence motivação.",
+        "Você está exatamente onde deveria estar.",
+        "O progresso importa mais que a velocidade.",
+        "Todo dia conta.",
+        "Pequenos passos constroem grandes mudanças.",
+        "Continue. Mesmo devagar."
+    ];
+
+    const message =
+        messages[Math.floor(Math.random() * messages.length)];
+
+    document.getElementById("motivation").innerText = message;
+</script>
+
+</body>
+</html>
